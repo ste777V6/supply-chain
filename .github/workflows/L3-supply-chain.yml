@@ -192,7 +192,7 @@ jobs:
 
       - name: Verify cosign signature (pinned to this repo's workflow identity)
         env:
-          IDENTITY: https://github.com/${{ github.repository }}/.github/workflows/supply-chain.yml@${{ github.ref }}
+          IDENTITY: https://github.com/${{ github.repository }}/.github/workflows/L3-supply-chain.yml@${{ github.ref }}
         run: |
           cosign verify "${IMAGE}@${DIGEST}" \
             --certificate-identity "${IDENTITY}" \
@@ -204,7 +204,7 @@ jobs:
         run: |
           gh attestation verify "oci://${IMAGE}@${DIGEST}" \
             --repo "${GITHUB_REPOSITORY}" \
-            --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/supply-chain.yml"
+            --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/L3-supply-chain.yml"
 
       - name: Verify SBOM attestation
         env:
