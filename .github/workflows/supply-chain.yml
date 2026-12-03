@@ -1,9 +1,12 @@
-# Build -> SBOM -> vulnerability gate -> push -> sign -> attest -> verify.
+# Layer 3 - build on main: build ONCE -> push by digest -> SBOM of that digest
+# -> vulnerability gate -> sign -> attest -> verify.
 #
-# Ordering is deliberate: the image is built and scanned BEFORE it is pushed,
-# so a vulnerable image never reaches the registry. Only images that passed
-# the gate get a signature and attestations, and the last job proves (as a
-# consumer would) that the signature and provenance verify.
+# Why push before the gate: the image that is scanned, signed and attested
+# must be the exact image in the registry (same digest). Building twice (once
+# to scan, once to push) attests an SBOM of a different build.
+# An image that fails the gate stays in GHCR UNSIGNED, under its commit-SHA tag
+# only. Layer 4 (Kyverno) admits only signed + attested images, so the
+# signature is the proof that the image passed this gate.
 #
 # Requires a PUBLIC repo on GitHub Free/Pro/Team (artifact attestations in
 # private repos need GitHub Enterprise Cloud).
@@ -45,30 +48,56 @@ jobs:
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      # 1) Build locally (not pushed yet) so it can be scanned first.
-      - name: Build image (local)
+      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # 1) Build ONCE and push. Only the immutable commit-SHA tag; no "latest".
+      #    Everything downstream uses the digest, never the tag.
+      - name: Build and push image
+        id: push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
-          load: true
-          push: false
-          tags: local/app:${{ github.sha }}
+          push: true
+          tags: ${{ steps.vars.outputs.image }}:${{ github.sha }}
           build-args: GIT_SHA=${{ github.sha }}
 
-      # 2) SBOM of the built image (OS packages + Python packages), SPDX 2.3 JSON.
-      - name: Generate SBOM (Syft)
+      # 2) SBOMs of the PUSHED digest, pulled straight from the registry.
+      #    SPDX 2.3 -> Grype gate + signed SBOM attestation.
+      #    CycloneDX -> Dependency-Track (continuous monitoring, later step).
+      - name: Generate SBOM - SPDX (Syft)
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
-          image: local/app:${{ github.sha }}
+          image: ${{ steps.vars.outputs.image }}@${{ steps.push.outputs.digest }}
+          registry-username: ${{ github.actor }}
+          registry-password: ${{ secrets.GITHUB_TOKEN }}
+          syft-version: v1.57.2
           format: spdx-json
           output-file: sbom.spdx.json
+          artifact-name: sbom.spdx.json
           upload-artifact: true
           upload-release-assets: false
 
-      # 3) Vulnerability gate on the SBOM. Fails the build on High/Critical
-      #    findings that have a fix available (unfixable OS CVEs are reported
-      #    but don't block - triage them via .grype.yaml with a justification).
-      - name: Scan SBOM (Grype)
+      - name: Generate SBOM - CycloneDX (Syft)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: ${{ steps.vars.outputs.image }}@${{ steps.push.outputs.digest }}
+          registry-username: ${{ github.actor }}
+          registry-password: ${{ secrets.GITHUB_TOKEN }}
+          syft-version: v1.57.2
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+          artifact-name: sbom.cdx.json
+          upload-artifact: true
+          upload-release-assets: false
+
+      # 3) Vulnerability gate. Fails on High/Critical findings that have a fix.
+      #    Unfixable findings are not blocked here; they are triaged in
+      #    Dependency-Track (and, if accepted, documented in .grype.yaml / VEX).
+      - name: Scan SBOM (Grype gate)
         id: grype
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
@@ -83,32 +112,23 @@ jobs:
         uses: github/codeql-action/upload-sarif@1fc58d04a4d4374f921bdac573c3811c240f9c26 # v4.39.2
         with:
           sarif_file: ${{ steps.grype.outputs.sarif }}
-          category: grype
+          category: grype-main
 
-      # 4) Gate passed -> push. Same Dockerfile and build cache, so the layers
-      #    are reused; the registry digest is what gets signed and attested.
-      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+      - name: Grype findings table (readable log, never fails)
+        if: ${{ !cancelled() }}
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          sbom: sbom.spdx.json
+          severity-cutoff: high
+          only-fixed: true
+          fail-build: false
+          output-format: table
 
-      - name: Build and push image
-        id: push
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ steps.vars.outputs.image }}:${{ github.sha }}
-            ${{ steps.vars.outputs.image }}:latest
-          build-args: GIT_SHA=${{ github.sha }}
-
-      # 5) Keyless signature with Sigstore (Fulcio cert bound to this
-      #    workflow's OIDC identity, logged in Rekor). Sign by DIGEST, never tag.
+      # 4) Gate passed -> keyless signature (Fulcio cert bound to this
+      #    workflow's OIDC identity, logged in Rekor). By DIGEST, never tag.
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: "v3.1.4"
+          cosign-release: "v3.1.5"
 
       - name: Sign image (cosign keyless)
         env:
@@ -116,7 +136,7 @@ jobs:
           DIGEST: ${{ steps.push.outputs.digest }}
         run: cosign sign --yes "${IMAGE}@${DIGEST}"
 
-      # 6) SLSA build provenance attestation (who/what/how built this digest).
+      # 5) SLSA build provenance attestation (who/what/how built this digest).
       - name: Attest build provenance
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
@@ -124,7 +144,8 @@ jobs:
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true
 
-      # 7) SBOM attestation (signed statement: "this digest contains these packages").
+      # 6) SBOM attestation: a signed statement "this digest contains these
+      #    packages" - and now the SBOM really was generated from this digest.
       - name: Attest SBOM
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
@@ -132,6 +153,19 @@ jobs:
           subject-digest: ${{ steps.push.outputs.digest }}
           sbom-path: sbom.spdx.json
           push-to-registry: true
+
+      - name: Record the released digest
+        env:
+          IMAGE: ${{ steps.vars.outputs.image }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          {
+            echo "### Released image"
+            echo ""
+            echo "\`${IMAGE}@${DIGEST}\`"
+            echo ""
+            echo "Signed (cosign keyless), SLSA provenance + SPDX SBOM attested."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   # Consumer-side check, in a separate job with read-only permissions:
   # if this passes, anyone can verify the image the same way.
@@ -154,7 +188,7 @@ jobs:
 
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: "v3.1.4"
+          cosign-release: "v3.1.5"
 
       - name: Verify cosign signature (pinned to this repo's workflow identity)
         env:
