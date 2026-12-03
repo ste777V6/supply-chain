@@ -1,0 +1,24 @@
+verify — run 47081255170 (commit a109f59), succeeded in 27s
+
+Run docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
+Logging into ghcr.io...
+Login Succeeded!
+
+Run sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+INFO: Downloading bootstrap version 'v3.1.5' of cosign to verify version to be installed...
+https://github.com/sigstore/cosign/releases/download/v3.1.5/cosign-linux-amd64
+INFO: bootstrap version successfully verified and matches requested version so nothing else to do
+
+Run cosign verify "${IMAGE}@${DIGEST}" \
+Verification for ghcr.io/ste777v6/supply-chain@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+[{"critical":{"identity":{"docker-reference":"ghcr.io/ste777v6/supply-chain@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76"},"image":{"docker-manifest-digest":"sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}},{"critical":{"identity":{"docker-reference":"ghcr.io/ste777v6/supply-chain@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76"},"image":{"docker-manifest-digest":"sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76"},"type":"https://slsa.dev/provenance/v1"},"optional":{}},{"critical":{"identity":{"docker-reference":"ghcr.io/ste777v6/supply-chain@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76"},"image":{"docker-manifest-digest":"sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76"},"type":"https://spdx.dev/Document/v2.3"},"optional":{}}]
+
+Run gh attestation verify "oci://${IMAGE}@${DIGEST}" --repo "${GITHUB_REPOSITORY}" --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/supply-chain.yml"
+  (step succeeded; output not captured)
+
+Run gh attestation verify "oci://${IMAGE}@${DIGEST}" --repo "${GITHUB_REPOSITORY}" --predicate-type https://spdx.dev/Document/v2.3
+  (step succeeded; output not captured)

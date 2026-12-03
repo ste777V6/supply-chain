@@ -1,7 +1,7 @@
 # PR gate: blocks a pull request that ADDS a dependency with a known
 # vulnerability of severity >= high. Needs the dependency graph enabled
 # (on by default for public repos). Private repos need GitHub Code Security.
-name: dependency-review
+name: L2-dependency-review
 
 on:
   pull_request:
