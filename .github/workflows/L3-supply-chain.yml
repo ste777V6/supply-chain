@@ -204,7 +204,7 @@ jobs:
         run: |
           gh attestation verify "oci://${IMAGE}@${DIGEST}" \
             --repo "${GITHUB_REPOSITORY}" \
-            --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/supply-chain.yml"
+            --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/L3-supply-chain.yml"
 
       - name: Verify SBOM attestation
         env:
