@@ -1,4 +1,4 @@
-name: ci-tests
+name: L2-ci-tests
 
 on:
   pull_request:

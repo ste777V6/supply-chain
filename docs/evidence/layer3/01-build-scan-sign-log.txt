@@ -1,0 +1,288 @@
+build-scan-sign
+succeeded 32 minutes ago in 2m 19s
+Search logs
+4s
+1s
+0s
+9s
+Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+Docker info
+Buildx version
+Inspecting default docker context
+Pulling BuildKit image(s)
+Creating a new builder instance
+Booting builder
+Inspect builder
+BuildKit version
+1s
+Run docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
+Logging into ghcr.io...
+Login Succeeded!
+13s
+Run docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+GitHub Actions runtime token ACs
+Docker info
+Proxy configuration
+Buildx version
+Builder info
+/usr/bin/docker buildx build --build-arg GIT_SHA=a109f59ec2e0fe6576c1817dd721ef0c056403e4 --iidfile /home/runner/work/_temp/docker-actions-toolkit-r0G5hp/build-iidfile-dc63788d14.txt --attest type=provenance,mode=max,builder-id=https://github.com/ste777V6/supply-chain/actions/runs/47081255170/attempts/1 --tag ghcr.io/ste777v6/supply-chain:a109f59ec2e0fe6576c1817dd721ef0c056403e4 --metadata-file /home/runner/work/_temp/docker-actions-toolkit-r0G5hp/build-metadata-1e8a0fa86b.json --push .
+#0 building with "builder-505f96aa-e21b-4e28-ab97-bf2e4c20daf5" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.38kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 ...
+
+#3 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.7s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 5.24MB / 15.19MB 0.2s
+#4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.2s done
+#4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315
+#4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+#4 DONE 0.4s
+
+#5 [auth] library/python:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/python:3.12-slim
+#6 DONE 0.6s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 96B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 953B done
+#8 DONE 0.0s
+
+#9 [builder 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#9 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+#9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0B / 12.12MB 0.2s
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.3s
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 16.78MB / 29.84MB 0.2s
+#9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.3s
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s
+#9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.4s done
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.5s done
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+#9 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#9 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.7s done
+#9 DONE 1.2s
+
+#9 [builder 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+#9 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#9 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
+#9 DONE 1.5s
+
+#9 [builder 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+#9 DONE 1.5s
+
+#10 [builder 2/5] WORKDIR /build
+#10 DONE 0.8s
+
+#11 [stage-1 2/5] RUN python -m pip uninstall -y pip  && rm -f /usr/local/bin/pip  && useradd --system --uid 10001 --no-create-home appuser
+#11 ...
+
+#12 [builder 3/5] RUN python -m venv --without-pip /opt/venv
+#12 DONE 0.3s
+
+#13 [builder 4/5] COPY requirements.txt .
+#13 DONE 0.0s
+
+#11 [stage-1 2/5] RUN python -m pip uninstall -y pip  && rm -f /usr/local/bin/pip  && useradd --system --uid 10001 --no-create-home appuser
+#11 1.172 Found existing installation: pip 25.0.1
+#11 1.204 Uninstalling pip-25.0.1:
+#11 1.291   Successfully uninstalled pip-25.0.1
+#11 1.306 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#11 1.451 useradd warning: appuser's uid 10001 is greater than SYS_UID_MAX 999
+#11 DONE 1.5s
+
+#14 [stage-1 3/5] WORKDIR /srv
+#14 DONE 0.0s
+
+#15 [builder 5/5] RUN pip --python /opt/venv/bin/python install --no-cache-dir -r requirements.txt
+#15 1.364 Collecting flask==3.1.3 (from -r requirements.txt (line 4))
+#15 1.420   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#15 1.452 Collecting gunicorn==27.0.1 (from -r requirements.txt (line 5))
+#15 1.465   Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+#15 1.487 Collecting blinker>=1.9.0 (from flask==3.1.3->-r requirements.txt (line 4))
+#15 1.500   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#15 1.528 Collecting click>=8.1.3 (from flask==3.1.3->-r requirements.txt (line 4))
+#15 1.541   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#15 1.561 Collecting itsdangerous>=2.2.0 (from flask==3.1.3->-r requirements.txt (line 4))
+#15 1.574   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#15 1.599 Collecting jinja2>=3.1.2 (from flask==3.1.3->-r requirements.txt (line 4))
+#15 1.613   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#15 1.684 Collecting markupsafe>=2.1.1 (from flask==3.1.3->-r requirements.txt (line 4))
+#15 1.697   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#15 1.725 Collecting werkzeug>=3.1.0 (from flask==3.1.3->-r requirements.txt (line 4))
+#15 1.738   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#15 1.758 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#15 1.789 Downloading gunicorn-27.0.1-py3-none-any.whl (263 kB)
+#15 1.816 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#15 1.829 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#15 1.843 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#15 1.856 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#15 1.869 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#15 1.882 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#15 1.901 Installing collected packages: markupsafe, itsdangerous, gunicorn, click, blinker, werkzeug, jinja2, flask
+#15 2.442 Successfully installed blinker-1.9.0 click-8.5.1 flask-3.1.3 gunicorn-27.0.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 werkzeug-3.1.9
+#15 DONE 2.6s
+
+#16 [stage-1 4/5] COPY --from=builder /opt/venv /opt/venv
+#16 DONE 0.1s
+
+#17 [stage-1 5/5] COPY app/ ./app/
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 0.3s done
+#18 exporting manifest sha256:54d76c767f1abda80e6c6e52ffe50ed5babc462021ef45d0e250808c70ca622f done
+#18 exporting config sha256:8bb965d552e8de988f96c94de384c5079ceb24154c35ba5d4436d86747529b00 done
+#18 exporting attestation manifest sha256:ce19822fcd359874e4ac788bf8a2c95084eb1b00f5884e56f3b5d35bad41a9c4 done
+#18 exporting manifest list sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76 done
+#18 pushing layers
+#18 ...
+
+#19 [auth] ste777v6/supply-chain:pull,push token for ghcr.io
+#19 DONE 0.0s
+
+#18 exporting to image
+#18 pushing layers 2.4s done
+#18 pushing manifest for ghcr.io/ste777v6/supply-chain:a109f59ec2e0fe6576c1817dd721ef0c056403e4@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76
+#18 pushing manifest for ghcr.io/ste777v6/supply-chain:a109f59ec2e0fe6576c1817dd721ef0c056403e4@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76 2.3s done
+#18 DONE 5.0s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ImageID
+Digest
+Metadata
+Reference
+Check build summary support
+7s
+Run anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56
+------------------------------ Running SBOM Action -----------------------------
+/usr/bin/sh /home/runner/work/_temp/b4bedda3-a363-42cb-8112-23b35adb7665 -d -b /home/runner/work/_temp/b4bedda3-a363-42cb-8112-23b35adb7665_syft v1.57.2
+[info] checking github for release tag='v1.57.2' 
+[debug] http_download(url=https://github.com/anchore/syft/releases/v1.57.2) 
+[info] using release tag='v1.57.2' version='1.57.2' os='linux' arch='amd64' 
+[debug] downloading files into /tmp/tmp.jhQuiTfzhX 
+[debug] http_download(url=https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_checksums.txt) 
+[debug] http_download(url=https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz) 
+[info] installed /home/runner/work/_temp/b4bedda3-a363-42cb-8112-23b35adb7665_syft/syft 
+/opt/hostedtoolcache/syft/1.57.2/x64/syft scan registry:ghcr.io/ste777v6/supply-chain@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76 -o spdx-json
+Executing Syft...
+SBOM scan completed in: 5.791s
+------------------------- Uploading workflow artifacts -------------------------
+/tmp/sbom-action-XnSk6F/sbom.spdx.json
+Artifact Upload
+5s
+Run anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56
+------------------------------ Running SBOM Action -----------------------------
+/opt/hostedtoolcache/syft/1.57.2/x64/syft scan registry:ghcr.io/ste777v6/supply-chain@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76 -o cyclonedx-json
+Executing Syft...
+SBOM scan completed in: 3.673s
+------------------------- Uploading workflow artifacts -------------------------
+/tmp/sbom-action-yNCs5D/sbom.cdx.json
+Artifact Upload
+  Artifact name is valid!
+  Root directory input is valid!
+  Uploading artifact: sbom.cdx.json.zip
+  Beginning upload of artifact content to blob storage
+  Uploaded bytes 236044
+  Finished uploading artifact content to blob storage!
+  SHA256 digest of uploaded artifact is 6ee8391ef30668fb5a58d12a99535e8c42c57d71ac9b5de8e92946b2e31616bb
+  Finalizing artifact upload
+  Artifact sbom.cdx.json successfully finalized. Artifact ID 15706439451
+59s
+Run anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6
+Installing grype v0.122.1
+Downloading grype v0.122.1 via https://raw.githubusercontent.com/anchore/grype/v0.122.1/install.sh
+sh /home/runner/work/_temp/c7762158-ca09-4b6d-bf39-e165b77353b0 -d -b /tmp/grype-download-9PzKCW v0.122.1
+/opt/hostedtoolcache/grype/0.122.1/x64/grype -v -o sarif --file /tmp/grype-CF4GiY/output --fail-on high --only-fixed sbom:sbom.spdx.json
+7s
+Run github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+Job run UUID is 40618ae3-4a43-4551-a8d8-e6cda85ff1ce.
+Post-processing sarif files: ["/tmp/grype-CF4GiY/output"]
+Validating /tmp/grype-CF4GiY/output
+Adding fingerprints to SARIF file. See https://docs.github.com/en/code-security/reference/code-scanning/sarif-support-for-code-scanning#data-for-preventing-duplicated-alerts for more information.
+Uploading code scanning results
+Waiting for processing to finish
+3s
+Run anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6
+Installing grype v0.122.1
+/opt/hostedtoolcache/grype/0.122.1/x64/grype -v -o table --file /tmp/grype-Uee1SS/output --fail-on high --only-fixed sbom:sbom.spdx.json
+NAME        INSTALLED     FIXED IN                       TYPE            VULNERABILITY    SEVERITY    EPSS         RISK   
+python      3.12.16       3.16.0                         UnknownPackage  CVE-2026-107784  Medium      1.2% (69th)  0.7    
+python      3.12.16       *3.13.10, 3.14.1, 3.15.0a2     UnknownPackage  CVE-2025-12781   Medium      0.9% (59th)  0.5    
+python      3.12.16       *3.13.15, 3.14.7, 3.15.0a6     UnknownPackage  CVE-2025-15366   Medium      0.4% (39th)  0.2    
+libzstd1    1.5.7+dfsg-1  1.5.7+dfsg-1+deb13u1           deb             CVE-2026-124851  Low         0.6% (51st)  0.2    
+python      3.12.16       3.15.0a6                       UnknownPackage  CVE-2025-15367   Medium      0.4% (33rd)  0.2    
+python      3.12.16       3.16.0a2                       UnknownPackage  CVE-2026-124249  Medium      0.3% (20th)  0.2    
+login.defs  1:4.17.4-2    1:4.17.4-2+deb13u1             deb             CVE-2026-135901  Medium      0.3% (26th)  0.1    
+passwd      1:4.17.4-2    1:4.17.4-2+deb13u1             deb             CVE-2026-135901  Medium      0.3% (26th)  0.1    
+python      3.12.16       3.16.0                         UnknownPackage  CVE-2026-116566  Medium      0.3% (18th)  0.1    
+python      3.12.16       *3.13.14, 3.14.5rc1, 3.15.0b1  UnknownPackage  CVE-2026-6019    Medium      0.3% (18th)  0.1    
+python      3.12.16       3.16.0                         UnknownPackage  CVE-2026-115559  Medium      0.2% (10th)  0.1    
+python      3.12.16       *3.13.13, 3.14.4, 3.15.0a8     UnknownPackage  CVE-2026-3446    Medium      0.2% (8th)   0.1    
+python      3.12.16       3.16.0                         UnknownPackage  CVE-2026-16052   Low         0.4% (33rd)  < 0.1  
+python      3.12.16       3.16.0                         UnknownPackage  CVE-2026-103995  Low         0.4% (35th)  < 0.1  
+python      3.12.16       3.16.0                         UnknownPackage  CVE-2026-115791  Medium      0.2% (6th)   < 0.1  
+python      3.12.16       3.16.0a2                       UnknownPackage  CVE-2026-19552   Negligible  0.3% (23rd)  < 0.1  
+python      3.12.16       *3.13.13, 3.14.4, 3.15.0a8     UnknownPackage  CVE-2026-3479    Negligible  0.3% (20th)  < 0.1  
+
+1s
+7s
+Run cosign sign --yes "${IMAGE}@${DIGEST}"
+
+	The sigstore service, hosted by sigstore a Series of LF Projects, LLC, is provided pursuant to the Hosted Project Tools Terms of Use, available at https://lfprojects.org/policies/hosted-project-tools-terms-of-use/.
+	Note that if your submission includes personal data associated with this signed artifact, it will be part of an immutable record.
+	This may include the email address associated with the account with which you authenticate your contractual Agreement.
+	This information will be used for signing this artifact and will be stored in public transparency logs and cannot be removed later, and is subject to the Immutable Record notice at https://lfprojects.org/policies/hosted-project-tools-immutable-records/.
+
+By typing 'y', you attest that (1) you are not submitting the personal data of any other person; and (2) you understand and agree to the statement and the Agreement terms at the URLs listed above.
+Generating ephemeral keys...
+Signing artifact...
+Pushing signature to: ghcr.io/ste777v6/supply-chain
+7s
+Run actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+Attestation type: Build Provenance
+Attestation created for ghcr.io/ste777v6/supply-chain@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76
+Attestation signed using certificate from Public Good Sigstore instance
+Attestation signature uploaded to Rekor transparency log
+https://search.sigstore.dev?logIndex=4226953337
+Attestation uploaded to repository
+https://github.com/ste777V6/supply-chain/attestations/75706467
+Attestation uploaded to registry
+ghcr.io/ste777v6/supply-chain@sha256:a2a8b0ab32db2a174d12e46b43b651bcb21823c2e0ef4061bff39b14343cd65c
+8s
+Run actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+Attestation type: SBOM
+Attestation created for ghcr.io/ste777v6/supply-chain@sha256:60e937acfafe377bda04331f6455a9e6f3a26a133ab965499505bd8703018d76
+Attestation signed using certificate from Public Good Sigstore instance
+Attestation signature uploaded to Rekor transparency log
+https://search.sigstore.dev?logIndex=4226953959
+Attestation uploaded to repository
+https://github.com/ste777V6/supply-chain/attestations/75706537
+Attestation uploaded to registry
+ghcr.io/ste777v6/supply-chain@sha256:dc12de8f706e146e4403a54bcbbdf452f7058c93a591cc951670ba55c3a1c8db
+0s
+0s
+2s
+0s
+2s
+1s
