@@ -35,7 +35,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # ------------------------------------------------------------------ Dockerfile lint
+  # ------------------------------------------------------------------ 
+  #Dockerfile lint
   hadolint:
     runs-on: ubuntu-latest
     steps:
