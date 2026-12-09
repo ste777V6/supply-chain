@@ -20,18 +20,15 @@ ENV GIT_SHA=${GIT_SHA} \
     PATH="/opt/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
-# CVE fix (Dec 2026): 2026 OpenSSL CVEs (e.g. CVE-2026-107493, CVE-2026-107496,
-# CVE-2026-84786) are fixed in Debian trixie-security openssl 3.5.10-1~deb13u1
-# (Debian security tracker, source package "openssl"). The python:3.12-slim
-# base still shipped an older build, so the Grype image gate (fail-on high,
-# only-fixed) blocked every PR. Remove this block once the base image ships it.
-# Pinned versions: hadolint DL3008. If Debian publishes a newer security build,
-# this pin must be bumped or the build fails (old versions leave the mirror).
+# Apply Debian security updates that the python:3.12-slim base doesn't ship yet.
+# Dec 2026: 2026 OpenSSL CVEs (fixed in trixie-security 3.5.10-1~deb13u1) and
+# glibc CVE-2026-136270 / CVE-2026-84243 (trixie-security 2.41-12+deb13u6)
+# blocked the Grype image gate (fail-on high, only-fixed). Upgrading everything
+# avoids chasing CVEs one package at a time. The build depends on the day it
+# runs; traceability comes from L3: build once, SBOM records exact versions,
+# digest is signed and attested.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends --only-upgrade \
-      openssl=3.5.10-1~deb13u1 \
-      libssl3t64=3.5.10-1~deb13u1 \
-      openssl-provider-legacy=3.5.10-1~deb13u1 \
+ && apt-get upgrade -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/*
 # Remove the base image's pip (and its leftover symlink) from the runtime image.
 RUN python -m pip uninstall -y pip \
