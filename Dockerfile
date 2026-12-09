@@ -20,6 +20,16 @@ ENV GIT_SHA=${GIT_SHA} \
     PATH="/opt/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
+# Apply Debian security updates that the python:3.12-slim base doesn't ship yet.
+# Dec 2026: 2026 OpenSSL CVEs (fixed in trixie-security 3.5.10-1~deb13u1) and
+# glibc CVE-2026-136270 / CVE-2026-84243 (trixie-security 2.41-12+deb13u6)
+# blocked the Grype image gate (fail-on high, only-fixed). Upgrading everything
+# avoids chasing CVEs one package at a time. The build depends on the day it
+# runs; traceability comes from L3: build once, SBOM records exact versions,
+# digest is signed and attested.
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
 # Remove the base image's pip (and its leftover symlink) from the runtime image.
 RUN python -m pip uninstall -y pip \
  && rm -f /usr/local/bin/pip \
