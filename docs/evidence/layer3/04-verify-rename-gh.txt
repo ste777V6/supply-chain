@@ -1,0 +1,17 @@
+L3-supply-chain run 47136630250 (#2) — "Merge pull request #23 from ste777V6/update-L3-docs"
+Job: verify — failed in 17s
+
+Run cosign verify "${IMAGE}@${DIGEST}" \
+Verification for ghcr.io/ste777v6/supply-chain@sha256:18345f43911e9e20581b86fc491568c54b2396a1404653d8f0da0fdf77ec44f0 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+[{"critical":{"identity":{"docker-reference":"ghcr.io/ste777v6/supply-chain@sha256:18345f43911e9e20581b86fc491568c54b2396a1404653d8f0da0fdf77ec44f0"},"image":{"docker-manifest-digest":"sha256:18345f43911e9e20581b86fc491568c54b2396a1404653d8f0da0fdf77ec44f0"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}},{"critical":{"identity":{"docker-reference":"ghcr.io/ste777v6/supply-chain@sha256:18345f43911e9e20581b86fc491568c54b2396a1404653d8f0da0fdf77ec44f0"},"image":{"docker-manifest-digest":"sha256:18345f43911e9e20581b86fc491568c54b2396a1404653d8f0da0fdf77ec44f0"},"type":"https://slsa.dev/provenance/v1"},"optional":{}},{"critical":{"identity":{"docker-reference":"ghcr.io/ste777v6/supply-chain@sha256:18345f43911e9e20581b86fc491568c54b2396a1404653d8f0da0fdf77ec44f0"},"image":{"docker-manifest-digest":"sha256:18345f43911e9e20581b86fc491568c54b2396a1404653d8f0da0fdf77ec44f0"},"type":"https://spdx.dev/Document/v2.3"},"optional":{}}]
+
+Run gh attestation verify "oci://${IMAGE}@${DIGEST}" \
+Error: verifying with issuer "sigstore.dev"
+Error: Process completed with exit code 1.
+
+Cause (from .github/workflows/L3-supply-chain.yml on main, commit c93815c):
+  --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/supply-chain.yml"   <- old name, fixed in PR #24

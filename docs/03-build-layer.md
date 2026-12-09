@@ -1,9 +1,9 @@
 # Layer 3 — Build on `main`: SBOM, gate, signature, provenance
 
 **Repository:** [ste777V6/supply-chain](https://github.com/ste777V6/supply-chain)
-**Workflow:** `.github/workflows/supply-chain.yml`
+**Workflow:** `.github/workflows/L3-supply-chain.yml` (named `supply-chain.yml` until 3 Dec 2026; see section 4.6)
 **Trigger:** every push to `main` (each merged PR), or a manual run
-**Status:** implemented and verified. First clean run: [run 47081255170](https://github.com/ste777V6/supply-chain/actions/runs/47081255170) on commit `a109f59` (3 Dec 2026), both jobs green.
+**Status:** implemented and verified. Latest green run: L3-supply-chain #3 on commit `f18604a` (after the rename, section 4.6). First clean run: [run 47081255170](https://github.com/ste777V6/supply-chain/actions/runs/47081255170) on commit `a109f59` (3 Dec 2026), both jobs green.
 
 ---
 
@@ -120,7 +120,7 @@ Both attestations were "signed using certificate from Public Good Sigstore insta
 
 ### 4.5 Verify job
 
-`cosign verify` with the certificate identity pinned to `supply-chain.yml@refs/heads/main` succeeded and reported three verified entries for the digest:
+`cosign verify` with the certificate identity pinned to `supply-chain.yml@refs/heads/main` (the workflow's name at the time) succeeded and reported three verified entries for the digest:
 
 | Type | Meaning |
 |---|---|
@@ -129,6 +129,31 @@ Both attestations were "signed using certificate from Public Good Sigstore insta
 | `https://spdx.dev/Document/v2.3` | The SPDX SBOM attestation |
 
 cosign checked each one against the certificate authority and the Rekor entry ("verified offline"). Both `gh attestation verify` steps (provenance with `--signer-workflow`, SBOM with `--predicate-type`) also succeeded.
+
+### 4.6 Workflow rename: identity pinning caught it
+
+On 3 Dec 2026 the workflow file was renamed from `supply-chain.yml` to `L3-supply-chain.yml` (with the other workflows, to match the layer names). Keyless signing puts the workflow's **file path** into the certificate identity, so every signature and attestation made after the rename carries a new identity. The verify job, which still expected the old name, rejected them.
+
+| Run | Trigger | cosign verify | Provenance verify (`gh --signer-workflow`) | Cause |
+|---|---|---|---|---|
+| [47114048568](https://github.com/ste777V6/supply-chain/actions/runs/47114048568) | PR #22 merged (rename) | ❌ | not reached | Identity still `supply-chain.yml` |
+| [47136630250](https://github.com/ste777V6/supply-chain/actions/runs/47136630250) | PR #23 merged | ✅ | ❌ | `--signer-workflow` still `supply-chain.yml` |
+| L3-supply-chain #3 (commit `f18604a`) | PR #24 merged | ✅ | ✅ | Both references updated; both jobs green in 2m 49s |
+
+cosign's error named both values ([`03-verify-rename-cosign.txt`](evidence/layer3/03-verify-rename-cosign.txt)):
+
+```
+expected SAN value "https://github.com/ste777V6/supply-chain/.github/workflows/supply-chain.yml@refs/heads/main",
+got "https://github.com/ste777V6/supply-chain/.github/workflows/L3-supply-chain.yml@refs/heads/main"
+```
+
+`gh attestation verify` only reported `Error: verifying with issuer "sigstore.dev"` ([`04-verify-rename-gh.txt`](evidence/layer3/04-verify-rename-gh.txt)). The cause was the same mismatch, found by reading the workflow on `main`: the second reference had not been updated.
+
+Run #3 released `ghcr.io/ste777v6/supply-chain@sha256:a5e264c67111107f157753b11d92794a938a05db88def52d6885d66cf349901e`, with [attestation 75858163](https://github.com/ste777V6/supply-chain/attestations/75858163) and [attestation 75858220](https://github.com/ste777V6/supply-chain/attestations/75858220), and all three verify steps passed against the new identity:
+
+![Run #3 summary: both jobs green](evidence/layer3/05-run3-green-summary.png)
+
+Images built in both failed runs were still signed and attested, by the new identity. Only the check failed, which is the intended behaviour: a verifier accepts one exact signing workflow, not "anything from this repository".
 
 ---
 
@@ -166,6 +191,8 @@ From the `Dockerfile` on `main`:
 - **A failed gate must leave the image unsigned,** so admission can reject it without extra tooling.
 - **Dependabot bumps actions, not pinned tools.** After sbom-action v0.24.4 (default Syft v1.57.2) and cosign-installer v4.1.4 (default cosign v3.1.5), the explicit `syft-version` and `cosign-release` pins had to be raised by hand.
 - **Group CodeQL updates.** Dependabot first bumped only `codeql-action/init` (PR #18). CodeQL refuses mixed versions in one workflow ("All steps in a workflow that use `github/codeql-action` must use the same version"), so the PR failed and the ruleset blocked it. A `codeql-action` group in `dependabot.yml` produced one PR (#20) that moved `init`, `analyze` and `upload-sarif` together.
+- **The workflow file name is part of the signing identity.** Renaming `supply-chain.yml` broke both verify steps, in two separate runs, because each had its own hard-coded reference. When renaming, search all workflows (`Select-String -Path .github\workflows\*.yml -Pattern 'workflows/supply-chain.yml'`), the docs and the admission policy, and change them together.
+- **Error messages differ by tool.** cosign printed the expected and the actual identity; `gh attestation verify` printed only the issuer. Read the verifier's configuration when the message is vague.
 - **Check Dependabot SHAs against the tag.** Each Dependabot PR was checked with `git ls-remote` before merging.
 
 ---
@@ -179,7 +206,7 @@ From the `Dockerfile` on `main`:
 | 3 | Send `sbom.cdx.json` to Dependency-Track (in-cluster job, to rediscuss) | Continuous matching of new CVEs against released images |
 | 4 | Decide whether to keep BuildKit's unsigned provenance (`provenance: false` would remove it) | Avoid two provenance documents with different trust levels |
 | 5 | Fix the `# v4.39.2 (from v1)` comments on the two `upload-sarif` lines in `L2-pr-security_SAST_SBOM.yml` | Dependabot updated the SHA but not the non-standard comment |
-| 6 | Layer 4: Kyverno policy verifying the signature and both attestations for `supply-chain.yml@refs/heads/main` | Enforce all of the above at admission |
+| 6 | Layer 4: Kyverno policy verifying the signature and both attestations for `L3-supply-chain.yml@refs/heads/main` | Enforce all of the above at admission. Images signed before the rename carry the old identity and will not match |
 
 ---
 
