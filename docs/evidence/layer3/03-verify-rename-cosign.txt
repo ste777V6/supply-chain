@@ -1,0 +1,8 @@
+L3-supply-chain run 47114048568 (#1) — "Merge pull request #22 from ste777V6/update-L3-docs"
+Job: verify — failed in 7s
+
+Run cosign verify "${IMAGE}@${DIGEST}" \
+Error: no matching attestations: failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value "https://github.com/ste777V6/supply-chain/.github/workflows/supply-chain.yml@refs/heads/main", got "https://github.com/ste777V6/supply-chain/.github/workflows/L3-supply-chain.yml@refs/heads/main"
+error during command execution: no matching attestations: failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value "https://github.com/ste777V6/supply-chain/.github/workflows/supply-chain.yml@refs/heads/main", got "https://github.com/ste777V6/supply-chain/.github/workflows/L3-supply-chain.yml@refs/heads/main"
+Error: Process completed with exit code 1.
+(The two gh attestation verify steps were skipped.)

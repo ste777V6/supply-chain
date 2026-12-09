@@ -1,0 +1,35 @@
+# 8 Dec 2026, master. Policy supply-chain-verify in Audit mode.
+stefano@master:~/l4-evidence$ kubectl -n sc-test get pods
+NAME              READY   STATUS    RESTARTS   AGE
+t1-signed         1/1     Running   0          33m
+t2-old-signer     1/1     Running   0          37m
+t3-unsigned       1/1     Running   0          63s
+t4-out-of-scope   1/1     Running   0          4m45s
+
+stefano@master:~/l4-evidence$ kubectl -n sc-test get policyreports -o wide
+NAME                                   KIND   NAME              PASS   FAIL   WARN   ERROR   SKIP   AGE
+1a01f36e-ecf5-4be4-a94f-3f03da4354fd   Pod    t2-old-signer     0      1      0      0       0      36m
+2f81faab-122c-4838-acba-35b3316cb551   Pod    t3-unsigned       0      1      0      0       0      40s
+dab1d6d4-3f2f-4dd9-9f27-cbfbff52445a   Pod    t4-out-of-scope   1      0      0      0       0      4m25s
+dc0a9e1c-4ebe-4042-a20a-8ea726f7ca34   Pod    t1-signed         1      0      0      0       0      32m
+
+stefano@master:~/l4-evidence$ kubectl -n sc-test get policyreports -o yaml | grep -B2 -A6 'name: t3-unsigned'
+    - apiVersion: v1
+      kind: Pod
+      name: t3-unsigned
+      uid: 2f81faab-122c-4838-acba-35b3316cb551
+    resourceVersion: "5190621"
+    uid: 22f04809-f164-49e4-8014-dedaa9a4b9cc
+  results:
+  - message: 'image is not signed by L3-supply-chain.yml on main; verification details:
+      image "ghcr.io/ste777v6/supply-chain-unsigned@sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+--
+    apiVersion: v1
+    kind: Pod
+    name: t3-unsigned
+    namespace: sc-test
+    uid: 2f81faab-122c-4838-acba-35b3316cb551
+  summary:
+    error: 0
+    fail: 1
+    pass: 0
